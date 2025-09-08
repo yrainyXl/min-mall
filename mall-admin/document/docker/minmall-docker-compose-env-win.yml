@@ -1,0 +1,13 @@
+version: '3'
+services:
+  mysql:
+    image: mysql:5.7
+    container_name: min-mall-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=123456
+    volumes:
+      - E:\study\min-mall\mall-admin\document\docker\windows-dir\mysql\data:/var/lib/mysql #数据文件映射
+      - E:\study\min-mall\mall-admin\document\docker\windows-dir\mysql\conf:/etc/mysql/conf.d #配置文件映射
+      - E:\study\min-mall\mall-admin\document\docker\windows-dir\mysql\log:/var/log/mysql #日志文件映射
