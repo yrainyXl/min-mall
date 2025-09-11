@@ -1,0 +1,17 @@
+server :
+    port : 8080
+spring :
+  application :
+    name : mall-admin
+  datasource:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://localhost:3306/min_mall?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+      username: root
+      password: 123456
+
+mybatis-plus:
+    mapper-locations: classpath*:mapper/*.xml
+    type-aliases-package: com.xl.min.mall.demo.entity
+    configuration:
+        map-underscore-to-camel-case: true
+
