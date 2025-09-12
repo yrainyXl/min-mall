@@ -30,6 +30,6 @@ public class UserAdminServiceImpl implements UserAdminService {
             return null;
         }
         userMapper.insert(user);
-        return null;
+        return user;
     }
 }

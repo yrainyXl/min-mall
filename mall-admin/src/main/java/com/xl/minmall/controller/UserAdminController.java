@@ -5,6 +5,7 @@ import com.xl.minmall.common.ApiResponse;
 import com.xl.minmall.exception.BusinessException;
 import com.xl.minmall.pojo.User;
 import com.xl.minmall.service.UserAdminService;
+import com.xl.minmall.util.PasswordEncoder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,7 +17,10 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserAdminController {
 
     @Autowired
-    UserAdminService userAdminService;
+    private UserAdminService userAdminService;
+    
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @GetMapping("/login")
     public ApiResponse<String> login(String username, String password) {
@@ -25,8 +29,8 @@ public class UserAdminController {
         if(user== null){
             throw new BusinessException(ApiCode.NOT_FOUND,"用户不存在");
         }
-        //TODO 加密验证
-        if(!user.getPassword().equals(password)){
+        // 使用密码加密工具验证密码
+        if(!passwordEncoder.matches(password, user.getPassword())){
             throw new BusinessException(ApiCode.BAD_REQUEST,"密码错误");
         }
 
@@ -45,8 +49,7 @@ public class UserAdminController {
         user = new User();
         user.setUsername(username);
 
-        //TODO 加密
-        user.setPassword(password);
+        user.setPassword(passwordEncoder.encode(password)); 
         userAdminService.register(user);
         return ApiResponse.success(user);
     }
