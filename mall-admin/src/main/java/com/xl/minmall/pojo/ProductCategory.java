@@ -22,12 +22,12 @@ public class ProductCategory {
     private Long parentId;
     
     private Integer level;
-    
+
     private Integer sort;
     
     private Integer status;
     
     private Date createTime;
-    
+
     private Date updateTime;
 }
